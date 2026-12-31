@@ -1,0 +1,10 @@
+pywebview
+sounddevice
+faster-whisper
+sherpa-onnx
+av<17
+requests
+python-docx
+numpy
+psutil
+pillow

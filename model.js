@@ -1,0 +1,10 @@
+(()=>{const L=(v,e)=>lang=="en"?e:v;
+addEventListener("pywebviewready",async()=>{if(await api().model_present())return;
+document.body.insertAdjacentHTML("beforeend",`<dialog id="md" style="border:1px solid var(--line);border-radius:16px;background:var(--sf);color:var(--ink);width:min(440px,92vw);padding:22px;text-align:center"><b></b><p></p><progress max="100" value="0" style="width:100%" hidden></progress><p id="mds"></p><button class="pri" id="mdd"></button> <button id="mdp"></button> <button id="mdl"></button></dialog>`);
+const d=document.querySelector("#md"),q=s=>d.querySelector(s);
+q("b").textContent=L("Cần model nhận dạng giọng nói","Speech model required");q("p").textContent=L("Tải một lần (khoảng 574 MB), sau đó dùng không cần mạng.","A one-time download (about 574 MB), then works offline.");
+q("#mdd").textContent=L("Tải model","Download");q("#mdp").textContent=L("Chọn file có sẵn","Use a local file");q("#mdl").textContent=L("Để sau","Later");
+const watch=async()=>{const s=await api().model_state();q("progress").hidden=false;q("progress").value=s.pct;
+if(s.status=="busy"){q("#mds").textContent=L("Đang tải/chép model… ","Getting the model… ")+(s.pct?s.pct+"%":"");setTimeout(watch,700)}else if(s.status=="done")d.close();else{q("#mds").textContent=L("Lỗi: ","Error: ")+(s.error||"");q("#mdd").disabled=q("#mdp").disabled=false}};
+const begin=()=>{q("#mdd").disabled=q("#mdp").disabled=true;watch()};
+q("#mdd").onclick=async()=>{await api().model_download();begin()};q("#mdp").onclick=async()=>{if(await api().model_pick())begin()};q("#mdl").onclick=()=>d.close();d.showModal()})})();
