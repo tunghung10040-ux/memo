@@ -7,6 +7,8 @@
 
 📥 **[Tải về phiên bản mới nhất / Download Latest](https://github.com/tunghung10040-ux/memo/releases/latest)**
 
+<img width="1242" height="808" alt="image" src="https://github.com/user-attachments/assets/c2983609-748a-4219-8c5f-7531bfd2961b" />
+
 <!-- Kéo ảnh chụp màn hình app vào đây khi sửa README trên GitHub -->
 
 ---
